@@ -1,0 +1,115 @@
+{
+  "accuracy": 0.6622654621264767,
+  "classes": [
+    "Tomato_Early_blight",
+    "Tomato_Healthy",
+    "Tomato_leaf_late_blight",
+    "Tomato_leaf_yellow_curl_virus",
+    "Tomato_mold_leaf",
+    "Tomato_septora_leaf_spot"
+  ],
+  "num_images": 7192,
+  "num_train": 5753,
+  "num_test": 1439,
+  "classification_report": {
+    "Tomato_Early_blight": {
+      "precision": 0.6230769230769231,
+      "recall": 0.675,
+      "f1-score": 0.648,
+      "support": 240.0
+    },
+    "Tomato_Healthy": {
+      "precision": 0.8142292490118577,
+      "recall": 0.8583333333333333,
+      "f1-score": 0.8356997971602435,
+      "support": 240.0
+    },
+    "Tomato_leaf_late_blight": {
+      "precision": 0.6693877551020408,
+      "recall": 0.6833333333333333,
+      "f1-score": 0.6762886597938145,
+      "support": 240.0
+    },
+    "Tomato_leaf_yellow_curl_virus": {
+      "precision": 0.6752136752136753,
+      "recall": 0.6610878661087866,
+      "f1-score": 0.6680761099365751,
+      "support": 239.0
+    },
+    "Tomato_mold_leaf": {
+      "precision": 0.7391304347826086,
+      "recall": 0.6375,
+      "f1-score": 0.6845637583892618,
+      "support": 240.0
+    },
+    "Tomato_septora_leaf_spot": {
+      "precision": 0.4583333333333333,
+      "recall": 0.4583333333333333,
+      "f1-score": 0.4583333333333333,
+      "support": 240.0
+    },
+    "accuracy": 0.6622654621264767,
+    "macro avg": {
+      "precision": 0.6632285617534065,
+      "recall": 0.6622646443514645,
+      "f1-score": 0.6618269431022047,
+      "support": 1439.0
+    },
+    "weighted avg": {
+      "precision": 0.6632202329740734,
+      "recall": 0.6622654621264767,
+      "f1-score": 0.6618226003872398,
+      "support": 1439.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      162,
+      7,
+      19,
+      14,
+      11,
+      27
+    ],
+    [
+      4,
+      206,
+      7,
+      4,
+      4,
+      15
+    ],
+    [
+      24,
+      9,
+      164,
+      17,
+      1,
+      25
+    ],
+    [
+      26,
+      6,
+      5,
+      158,
+      13,
+      31
+    ],
+    [
+      18,
+      10,
+      16,
+      11,
+      153,
+      32
+    ],
+    [
+      26,
+      15,
+      34,
+      30,
+      25,
+      110
+    ]
+  ]
+}

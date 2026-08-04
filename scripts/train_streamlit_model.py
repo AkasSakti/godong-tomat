@@ -1,9 +1,9 @@
 import argparse
 import json
 import os
+import pickle
 from pathlib import Path
 
-import joblib
 import numpy as np
 from PIL import Image, ImageStat
 from sklearn.linear_model import SGDClassifier
@@ -87,7 +87,7 @@ def build_feature_matrix(paths):
 def main():
     parser = argparse.ArgumentParser(description="Train lightweight Streamlit tomato model.")
     parser.add_argument("--data-dir", default="Tomato_Leaf_Dataset")
-    parser.add_argument("--model-out", default="models/tomato_leaf_model.joblib")
+    parser.add_argument("--model-out", default="models/tomato_leaf_model.pkl")
     parser.add_argument("--metrics-out", default="outputs/streamlit_model_metrics.json")
     parser.add_argument("--test-size", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
@@ -153,7 +153,8 @@ def main():
 
     model_out = Path(args.model_out)
     model_out.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(payload, model_out, compress=3)
+    with model_out.open("wb") as file:
+        pickle.dump(payload, file)
 
     metrics = {
         "accuracy": accuracy,

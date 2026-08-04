@@ -10,4 +10,4 @@ python scripts/train_streamlit_model.py
 streamlit run streamlit_app/app.py
 ```
 
-The deployable model is saved to `models/tomato_leaf_model.joblib`.
+The deployable model is saved to `models/tomato_leaf_model.pkl`.

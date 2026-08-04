@@ -1,12 +1,12 @@
 import os
-import joblib
+import pickle
 import numpy as np
 import streamlit as st
 from PIL import Image, ImageStat
 
 st.set_page_config(page_title='Tomato Leaf Disease Classifier', page_icon=':tomato:', layout='centered')
 
-DEFAULT_MODEL_PATH = os.path.join('models', 'tomato_leaf_model.joblib')
+DEFAULT_MODEL_PATH = os.path.join('models', 'tomato_leaf_model.pkl')
 IMAGE_SIZE = (32, 32)
 HIST_BINS = 16
 
@@ -15,7 +15,8 @@ HIST_BINS = 16
 def load_model(model_path: str):
     if not os.path.exists(model_path):
         return None
-    return joblib.load(model_path)
+    with open(model_path, 'rb') as file:
+        return pickle.load(file)
 
 
 def extract_features(image: Image.Image) -> np.ndarray:
@@ -69,7 +70,7 @@ def predict(payload, image: Image.Image):
 st.title('Tomato Leaf Disease Classification')
 st.caption('Lightweight Streamlit endpoint for tomato leaf disease inference')
 
-model_path = st.text_input('Model path (.joblib)', value=DEFAULT_MODEL_PATH)
+model_path = st.text_input('Model path (.pkl)', value=DEFAULT_MODEL_PATH)
 payload = load_model(model_path)
 
 if payload is None:
@@ -103,5 +104,5 @@ if uploaded is not None:
 st.markdown('---')
 st.markdown(
     'Recommended run command: `streamlit run streamlit_app/app.py`  '
-    'Model expected at: `models/tomato_leaf_model.joblib`'
+    'Model expected at: `models/tomato_leaf_model.pkl`'
 )

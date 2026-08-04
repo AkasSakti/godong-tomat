@@ -2,9 +2,8 @@ import os
 import numpy as np
 import streamlit as st
 from PIL import Image
-import tensorflow as tf
 
-st.set_page_config(page_title='Tomato Leaf Disease Classifier', page_icon='??', layout='centered')
+st.set_page_config(page_title='Tomato Leaf Disease Classifier', page_icon=':tomato:', layout='centered')
 
 CLASS_NAMES = [
     'Tomato_Early_blight',
@@ -21,6 +20,8 @@ DEFAULT_MODEL_PATH = os.path.join('models', 'tomato_model.keras')
 def load_model(model_path: str):
     if not os.path.exists(model_path):
         return None
+    import tensorflow as tf
+
     return tf.keras.models.load_model(model_path)
 
 
@@ -37,7 +38,7 @@ def predict(model, image_array):
     return top_idx, probs
 
 
-st.title('?? Tomato Leaf Disease Classification')
+st.title('Tomato Leaf Disease Classification')
 st.caption('EfficientNetB0 Streamlit endpoint (inference-ready)')
 
 model_path = st.text_input('Model path (.keras)', value=DEFAULT_MODEL_PATH)
